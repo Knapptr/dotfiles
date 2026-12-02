@@ -22,6 +22,8 @@ export PATH="$N_PREFIX/bin:$PATH"
 
 # set scriptdirectory
 export SCRIPTS=$HOME/scripts
+# set quicknote locaton
+export QUICKNOTE_LOCATION=$HOME/Documents/Brain/quicknote.md
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
@@ -42,3 +44,6 @@ zle -N edit-command-line
 bindkey '^xe' edit-command-line
 bindkey '^x^e' edit-command-line
 source <(fzf --zsh)
+
+# Created by `pipx` on 2026-06-27 16:24:25
+export PATH="$PATH:/home/tknapp/.local/bin"

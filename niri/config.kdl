@@ -7,6 +7,7 @@
 // set environment variables here
 environment {
     SCRIPTS "/home/tknapp/scripts"
+    QUICKNOTE_LOCATION "/home/tknapp/Documents/Brain/quicknote.md"
 }
 // Input device configuration.
 // Find the full list of options on the wiki:
@@ -423,15 +424,22 @@ binds {
     Mod+S {spawn-sh "$SCRIPTS/record-system-audio.sh"; }
     // Wallpaper change
     Mod+W {spawn-sh "$SCRIPTS/wallpaper-select.sh";}
+    // Open Crossword
+    Mod+Shift+C {spawn "firefox"  "--new-window" "https://www.nytimes.com/crosswords";}
+    // LGA Drive
+    Mod+Shift+D {spawn-sh "firefox --new-window https://drive.google.com/drive/u/1/home";}
     //Browser
     Mod+B hotkey-overlay-title="Open firefox" {spawn "firefox";}
     // texts
     Mod+M {spawn-sh "firefox --new-window https://messages.google.com/web";}
+    // camp Management
+    Mod+Shift+M {spawn-sh "firefox --new-window https://campleslie.campmanagement.com/admin";}
     // Add quicknote
-    Mod+A hotkey-overlay-title="Add Quicknote" {spawn-sh "$HOME/quicknote.sh";}
-    
+    Mod+A hotkey-overlay-title="Add Quicknote" {spawn-sh "$SCRIPTS/quicknote.sh";}
+   // note home 
+   Mod+Shift+B {spawn-sh "cd /home/tknapp/Documents/Brain && kitty -e nvim home.md";}
     // Calc
-    Mod+Shift+C {spawn-sh "$SCRIPTS/calc.sh";}
+    Mod+Alt+C {spawn-sh "$SCRIPTS/calc.sh";}
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
