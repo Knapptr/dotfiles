@@ -173,7 +173,14 @@ require('lualine').setup({
 
 -- Mason LSP manager
 require("mason").setup()
+--autocomplet with blink
+require('blink.cmp').setup({
+    keymap = { preset = 'default'},
+    sources = {default = {'lsp', 'path', 'snippets', 'buffer'}},
+})
 local capabilities = require('blink.cmp').get_lsp_capabilities()
+
+
 vim.lsp.config('*', {capabilities = capabilities,})
 require("mason-lspconfig").setup({automatic_enable = true})
 require('blink.cmp').setup({
