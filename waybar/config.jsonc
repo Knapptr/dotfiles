@@ -20,9 +20,9 @@
     "niri/workspaces"
   ],
   "modules-right": [
+    "battery",
     "cpu",
     "memory",
-    "battery",
     "pulseaudio",
     "custom/nord-connected",
     "network"
